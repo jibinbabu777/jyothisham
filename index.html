@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ml"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>കേരള ജാതകം</title>
+<meta name="claude:search" content="A Malayalam Kerala-style astrology app. A person enters birth date, time and place to get a jathakam (horoscope) with rasi and navamsa charts, panchangam, planets, houses, yogas and dasha periods, or enters two people to check marriage porutham, papasamyam and chovva dosham. Turmeric yellow and crimson look with brass lamps, coloured planet discs and a ten-petal lotus score. Another tab lists matching and non-matching birth stars with percentages. Downloads as PDF. Also called jathakam generator, kundli, porutham calculator, horoscope matching.">
+<link rel="preload" href="fonts/manjari-malayalam-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manjari-malayalam-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+<header class="band top"><a class="brand" href="#jathakam"><svg viewBox="0 0 66 104" aria-hidden="true"><path d="M33 2c7 9 9 14 9 19a9 9 0 0 1-18 0c0-5 2-10 9-19z" fill="#ff7a1a"/><path d="M33 12c3 5 4 7 4 10a4 4 0 0 1-8 0c0-3 1-5 4-10z" fill="#fff3b0"/><path d="M5 24c3 4 4 6 4 8a4 4 0 0 1-8 0c0-2 1-4 4-8zM61 24c3 4 4 6 4 8a4 4 0 0 1-8 0c0-2 1-4 4-8z" fill="#ff7a1a"/><path d="M2 36h62c-3 10-14 14-25 15v6h5v5h-5v8c0 4 3 6 3 9s-3 4-3 7c6 2 15 5 17 14H10c2-9 11-12 17-14 0-3-3-4-3-7s3-5 3-9v-8h-5v-5h5v-6C16 50 5 46 2 36z" fill="#8a4b00"/><path d="M2 36h31v64H10c2-9 11-12 17-14 0-3-3-4-3-7s3-5 3-9v-8h-5v-5h5v-6C16 50 5 46 2 36z" fill="#c67a0a"/><path d="M2 36h62l-1 4H3z" fill="#ffe08a"/></svg>കേരള ജാതകം</a>
+<nav aria-label="പ്രധാന ഭാഗങ്ങൾ"><a href="#jathakam">ജാതകം</a><a href="#porutham">പൊരുത്തം</a><a href="#nalukal">നാളുകൾ</a><a href="#sahayam">സഹായം</a></nav></header>
+
+<main id="v-jathakam">
+  <section class="band hero"><svg class="mandala" viewBox="-200 -200 400 400" aria-hidden="true"></svg><div class="wrap two">
+    <div><div class="ttl"><h1>ജാതകം തയ്യാറാക്കാം</h1><svg class="lamp" viewBox="0 0 66 104" aria-hidden="true"><path d="M33 2c7 9 9 14 9 19a9 9 0 0 1-18 0c0-5 2-10 9-19z" fill="#ff7a1a"/><path d="M33 12c3 5 4 7 4 10a4 4 0 0 1-8 0c0-3 1-5 4-10z" fill="#fff3b0"/><path d="M5 24c3 4 4 6 4 8a4 4 0 0 1-8 0c0-2 1-4 4-8zM61 24c3 4 4 6 4 8a4 4 0 0 1-8 0c0-2 1-4 4-8z" fill="#ff7a1a"/><path d="M2 36h62c-3 10-14 14-25 15v6h5v5h-5v8c0 4 3 6 3 9s-3 4-3 7c6 2 15 5 17 14H10c2-9 11-12 17-14 0-3-3-4-3-7s3-5 3-9v-8h-5v-5h5v-6C16 50 5 46 2 36z" fill="#8a4b00"/><path d="M2 36h31v64H10c2-9 11-12 17-14 0-3-3-4-3-7s3-5 3-9v-8h-5v-5h5v-6C16 50 5 46 2 36z" fill="#c67a0a"/><path d="M2 36h62l-1 4H3z" fill="#ffe08a"/></svg></div><form id="fA" class="card" autocomplete="off" novalidate></form></div>
+    <div id="heroChart" aria-live="polite"></div>
+  </div></section>
+  <div id="outA"></div>
+</main>
+
+<main id="v-porutham" hidden>
+  <section class="band hero"><svg class="mandala" viewBox="-200 -200 400 400" aria-hidden="true"></svg><div class="wrap"><div class="ttl"><h1>രണ്ടു ജാതകം ചേരുമോ?</h1><svg class="lamp" viewBox="0 0 66 104" aria-hidden="true"><path d="M33 2c7 9 9 14 9 19a9 9 0 0 1-18 0c0-5 2-10 9-19z" fill="#ff7a1a"/><path d="M33 12c3 5 4 7 4 10a4 4 0 0 1-8 0c0-3 1-5 4-10z" fill="#fff3b0"/><path d="M5 24c3 4 4 6 4 8a4 4 0 0 1-8 0c0-2 1-4 4-8zM61 24c3 4 4 6 4 8a4 4 0 0 1-8 0c0-2 1-4 4-8z" fill="#ff7a1a"/><path d="M2 36h62c-3 10-14 14-25 15v6h5v5h-5v8c0 4 3 6 3 9s-3 4-3 7c6 2 15 5 17 14H10c2-9 11-12 17-14 0-3-3-4-3-7s3-5 3-9v-8h-5v-5h5v-6C16 50 5 46 2 36z" fill="#8a4b00"/><path d="M2 36h31v64H10c2-9 11-12 17-14 0-3-3-4-3-7s3-5 3-9v-8h-5v-5h5v-6C16 50 5 46 2 36z" fill="#c67a0a"/><path d="M2 36h62l-1 4H3z" fill="#ffe08a"/></svg></div>
+    <form id="fM" autocomplete="off" novalidate><div class="two even"><fieldset class="card" id="fG"></fieldset><fieldset class="card" id="fB"></fieldset></div>
+    <p class="err" id="errM" role="alert"></p><button class="go">പൊരുത്തം നോക്കുക</button></form>
+  </div></section>
+  <div id="outM"></div>
+</main>
+
+<main id="v-nalukal" hidden>
+  <section class="band hero"><svg class="mandala" viewBox="-200 -200 400 400" aria-hidden="true"></svg><div class="wrap"><div class="ttl"><h1>ചേരുന്ന നാളുകൾ, ചേരാത്ത നാളുകൾ</h1><svg class="lamp" viewBox="0 0 66 104" aria-hidden="true"><path d="M33 2c7 9 9 14 9 19a9 9 0 0 1-18 0c0-5 2-10 9-19z" fill="#ff7a1a"/><path d="M33 12c3 5 4 7 4 10a4 4 0 0 1-8 0c0-3 1-5 4-10z" fill="#fff3b0"/><path d="M5 24c3 4 4 6 4 8a4 4 0 0 1-8 0c0-2 1-4 4-8zM61 24c3 4 4 6 4 8a4 4 0 0 1-8 0c0-2 1-4 4-8z" fill="#ff7a1a"/><path d="M2 36h62c-3 10-14 14-25 15v6h5v5h-5v8c0 4 3 6 3 9s-3 4-3 7c6 2 15 5 17 14H10c2-9 11-12 17-14 0-3-3-4-3-7s3-5 3-9v-8h-5v-5h5v-6C16 50 5 46 2 36z" fill="#8a4b00"/><path d="M2 36h31v64H10c2-9 11-12 17-14 0-3-3-4-3-7s3-5 3-9v-8h-5v-5h5v-6C16 50 5 46 2 36z" fill="#c67a0a"/><path d="M2 36h62l-1 4H3z" fill="#ffe08a"/></svg></div>
+    <form id="fN" class="card" autocomplete="off"></form></div></section>
+  <section class="band"><div class="wrap" id="outN" aria-live="polite"></div></section>
+</main>
+
+<main id="v-sahayam" hidden>
+  <section class="band hero"><svg class="mandala" viewBox="-200 -200 400 400" aria-hidden="true"></svg><div class="wrap"><div class="ttl"><h1>ജാതകം എങ്ങനെ വായിക്കാം</h1><svg class="lamp" viewBox="0 0 66 104" aria-hidden="true"><path d="M33 2c7 9 9 14 9 19a9 9 0 0 1-18 0c0-5 2-10 9-19z" fill="#ff7a1a"/><path d="M33 12c3 5 4 7 4 10a4 4 0 0 1-8 0c0-3 1-5 4-10z" fill="#fff3b0"/><path d="M5 24c3 4 4 6 4 8a4 4 0 0 1-8 0c0-2 1-4 4-8zM61 24c3 4 4 6 4 8a4 4 0 0 1-8 0c0-2 1-4 4-8z" fill="#ff7a1a"/><path d="M2 36h62c-3 10-14 14-25 15v6h5v5h-5v8c0 4 3 6 3 9s-3 4-3 7c6 2 15 5 17 14H10c2-9 11-12 17-14 0-3-3-4-3-7s3-5 3-9v-8h-5v-5h5v-6C16 50 5 46 2 36z" fill="#8a4b00"/><path d="M2 36h31v64H10c2-9 11-12 17-14 0-3-3-4-3-7s3-5 3-9v-8h-5v-5h5v-6C16 50 5 46 2 36z" fill="#c67a0a"/><path d="M2 36h62l-1 4H3z" fill="#ffe08a"/></svg></div><p class="lead">ജനിച്ച നിമിഷത്തിൽ ആകാശത്ത് ഗ്രഹങ്ങൾ എവിടെയായിരുന്നു എന്നതിന്റെ ചിത്രമാണ് ജാതകം. ചക്രത്തിലെ 12 കളങ്ങൾ 12 രാശികളാണ്. മുകളിൽ ഇടത്തുനിന്ന് രണ്ടാമത്തെ കളമാണ് മേടം, അവിടെനിന്ന് വലത്തോട്ട് ക്രമമായി എണ്ണണം.</p></div></section>
+  <section class="band"><div class="wrap two even">
+    <div><h2>ചക്രത്തിലെ ചുരുക്കെഴുത്ത്</h2><table id="keyT"><thead><tr><th>അക്ഷരം</th><th>ഗ്രഹം</th><th>എന്തിനെ സൂചിപ്പിക്കുന്നു</th></tr></thead><tbody></tbody></table></div>
+    <div><h2>പ്രധാന വാക്കുകൾ</h2><dl class="terms">
+      <dt>ലഗ്നം</dt><dd>ജനനസമയത്ത് കിഴക്ക് ഉദിച്ചുകൊണ്ടിരുന്ന രാശി. ഇവിടെനിന്നാണ് 12 ഭാവങ്ങൾ എണ്ണുന്നത്.</dd>
+      <dt>കൂറ് (ജന്മരാശി)</dt><dd>ചന്ദ്രൻ നിൽക്കുന്ന രാശി.</dd>
+      <dt>നക്ഷത്രം (നാൾ)</dt><dd>ചന്ദ്രൻ നിൽക്കുന്ന നക്ഷത്രമേഖല. ആകെ 27. ഓരോന്നിനും 4 പാദം.</dd>
+      <dt>നവാംശം</dt><dd>ഓരോ രാശിയെയും 9 ആയി ഭാഗിച്ചുള്ള സൂക്ഷ്മചക്രം. വിവാഹം, ഗ്രഹബലം എന്നിവയ്ക്ക് നോക്കുന്നു.</dd>
+      <dt>ദശ, അപഹാരം</dt><dd>ജീവിതത്തിലെ കാലഘട്ടങ്ങൾ. ഓരോ ദശയും ഒരു ഗ്രഹം നയിക്കുന്നു. അതിനുള്ളിലെ ചെറിയ കാലമാണ് അപഹാരം.</dd>
+      <dt>ഉച്ചം, നീചം</dt><dd>ഗ്രഹം ഏറ്റവും ബലമുള്ളതും ഏറ്റവും ബലം കുറഞ്ഞതുമായ രാശികൾ.</dd>
+      <dt>പാപസാമ്യം</dt><dd>രണ്ടു ജാതകത്തിലെയും പാപഗ്രഹങ്ങളുടെ ദോഷം ഏകദേശം തുല്യമാണോ എന്ന താരതമ്യം.</dd></dl></div>
+  </div></section>
+  <section class="band tint"><div class="wrap"><h2>കണക്കാക്കുന്ന രീതി</h2><ul class="plain">
+    <li>ഗ്രഹസ്ഥാനങ്ങൾ ആധുനിക ജ്യോതിശാസ്ത്ര ഗണിതപ്രകാരം (ദൃക്), ലാഹിരി (ചിത്രാപക്ഷ) അയനാംശത്തോടെ. രാഹുകേതുക്കൾ മദ്ധ്യമസ്ഥാനം.</li>
+    <li>ഭാവം രാശി അടിസ്ഥാനത്തിൽ. ദശ വിംശോത്തരി, വർഷം 365.25 ദിവസം.</li>
+    <li>മാന്ദി: പകൽ ഞായർ മുതൽ 26, 22, 18, 14, 10, 6, 2 നാഴിക. രാത്രി 10, 6, 2, 26, 22, 18, 14 നാഴിക. യഥാർത്ഥ പകൽ/രാത്രി ദൈർഘ്യത്തിന് ആനുപാതികമായി.</li>
+    <li>പൊരുത്തം: ഉത്തമത്തിന് 1, മദ്ധ്യമത്തിന് ½, അധമത്തിന് 0. ശതമാനം ഈ പത്തിൽ കിട്ടിയ എണ്ണമാണ് (7½ എങ്കിൽ 75%). 70% മുതൽ ഉത്തമം, 50% മുതൽ മദ്ധ്യമം. വേധമോ മദ്ധ്യമരജ്ജുവോ വന്നാൽ ശതമാനം കൂടിയാലും ചേരാത്തതായി കാണിക്കും. രജ്ജുവിൽ കേരളത്തിലെ മദ്ധ്യമരജ്ജു നിയമം ഉപയോഗിക്കുന്നു.</li>
+    <li>പാപസാമ്യം: സൂര്യൻ, ചൊവ്വ, ശനി, രാഹു എന്നിവ 1, 2, 4, 7, 8, 12 ഭാവങ്ങളിൽ നിന്നാൽ ലഗ്നാൽ 1, ചന്ദ്രാൽ ½, ശുക്രാൽ ¼ വീതം.</li>
+    <li>ഗ്രന്ഥങ്ങളും ജ്യോത്സ്യന്മാരും തമ്മിൽ ഈ നിയമങ്ങളിൽ, പ്രത്യേകിച്ച് പൊരുത്തത്തിലും പാപസാമ്യത്തിലും, ചെറിയ വ്യത്യാസങ്ങളുണ്ട്. അതുകൊണ്ട് മറ്റൊരിടത്ത് നോക്കിയാൽ എണ്ണം അല്പം മാറാം.</li></ul></div></section>
+</main>
+<footer class="band"><div class="wrap"><p>ജ്യോതിഷം വിശ്വാസത്തിന്റെയും പാരമ്പര്യത്തിന്റെയും ഭാഗമാണ്, ശാസ്ത്രീയമായി തെളിയിക്കപ്പെട്ടതല്ല. വിവാഹം, ആരോഗ്യം, പണം എന്നിവയിലെ തീരുമാനം ഇതു മാത്രം നോക്കി എടുക്കരുത്.</p></div></footer>
+<script src="astronomy.js"></script><script src="calc.js"></script><script src="text.js"></script><script src="pdf.js"></script><script src="ui.js"></script>
+</body></html>
