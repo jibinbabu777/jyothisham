@@ -235,7 +235,9 @@ async function save(k, btn) {
   } catch (e) { if (!e?.code) console.error(e); msg.textContent = ERR[e?.code] ?? 'PDF ഡൗൺലോഡ് നടന്നില്ല. വീണ്ടും ശ്രമിക്കുക.'; }
   btn.textContent = old; busy = false;
 }
-window.claude?.use?.('downloads').then(d => { dl = d; showDl(); }).catch(() => {});
+// claude.ai-ക്കു പുറത്ത് (GitHub Pages മുതലായവ) ബ്രൗസറിന്റെ സാധാരണ ഡൗൺലോഡ്
+const webDl = { async save({ filename, data }) { const a = document.createElement('a'), u = URL.createObjectURL(data); a.href = u; a.download = filename; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); } };
+if (window.claude?.use) window.claude.use('downloads').then(d => { dl = d; showDl(); }).catch(() => {}); else dl = webDl;
 
 // ---------- തുടക്കം ----------
 document.addEventListener('click', e => {
